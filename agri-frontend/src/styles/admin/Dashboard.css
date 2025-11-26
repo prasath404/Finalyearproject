@@ -1,0 +1,96 @@
+.admin-dashboard {
+  min-height: 100vh;
+  background: #f5f7fa;
+}
+
+.dashboard-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.dashboard-header {
+  text-align: center;
+  margin-bottom: 40px;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 12px;
+}
+
+.dashboard-header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.stat-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.stat-icon {
+  font-size: 3rem;
+  padding: 15px;
+  border-radius: 12px;
+}
+
+.stat-card.primary .stat-icon { background: #e3f2fd; color: #2196F3; }
+.stat-card.success .stat-icon { background: #e8f5e9; color: #4CAF50; }
+.stat-card.info .stat-icon { background: #e1f5fe; color: #00BCD4; }
+.stat-card.warning .stat-icon { background: #fff3e0; color: #FF9800; }
+.stat-card.purple .stat-icon { background: #f3e5f5; color: #9C27B0; }
+.stat-card.danger .stat-icon { background: #ffebee; color: #F44336; }
+
+.stat-content h3 {
+  font-size: 2rem;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+.stat-content p {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 20px;
+}
+
+.detail-card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.detail-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.grade-item, .market-item, .waste-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.success { color: #4CAF50; }
+.danger { color: #F44336; }

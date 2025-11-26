@@ -1,0 +1,108 @@
+.user-management {
+  min-height: 100vh;
+  background: #f5f7fa;
+}
+
+.management-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.management-header {
+  text-align: center;
+  margin-bottom: 30px;
+  padding: 40px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 12px;
+}
+
+.filters-section {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.filter-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+
+.filter-item input, .filter-item select {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.table-container {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.users-table th {
+  background: #667eea;
+  color: white;
+  padding: 15px;
+  text-align: left;
+}
+
+.users-table td {
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.role-badge {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.role-badge.farmer { background: #e8f5e9; color: #4CAF50; }
+.role-badge.buyer { background: #e3f2fd; color: #2196F3; }
+.role-badge.admin { background: #fff3e0; color: #FF9800; }
+
+.status-badge {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.status-badge.active { background: #4CAF50; color: white; }
+.status-badge.inactive { background: #F44336; color: white; }
+
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-icon {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-icon.delete { background: #ffebee; color: #F44336; }
+.btn-icon.deactivate { background: #fff3e0; color: #FF9800; }
+.btn-icon.activate { background: #e8f5e9; color: #4CAF50; }
+
+.btn-icon:hover {
+  transform: scale(1.1);
+}
