@@ -61,7 +61,7 @@ const Dashboard = () => {
       }
     } catch (error) {
       console.error('Error fetching weather:', error);
-      toast.error('Could not fetch weather data');
+      //toast.error('Could not fetch weather data');
     } finally {
       setLoading(false);
     }
@@ -197,7 +197,7 @@ const Dashboard = () => {
             {/* Marketplace */}
             <div 
               className="action-card marketplace"
-              onClick={() => handleAction('/farmer/listings')}
+              onClick={() => handleAction('/farmer/all-listings')}
             >
               <div className="action-icon">
                 <FaStore />

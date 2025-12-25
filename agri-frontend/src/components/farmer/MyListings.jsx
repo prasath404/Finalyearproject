@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { toast } from 'react-toastify';
 import Navbar from '../common/Navbar';
 import axios from '../../api/axios';
-import { FaPlus, FaEdit, FaTrash } from 'react-icons/fa';
+import { FaPlus, FaEdit, FaTrash, FaCamera, FaImage, FaUpload, FaMicrophone } from 'react-icons/fa';
 import '../../styles/farmer/MyListings.css';
 
 const MyListings = () => {
@@ -13,8 +13,15 @@ const MyListings = () => {
     cropType: 'Paddy Straw',
     quantity: '',
     pricePerTon: '',
-    description: ''
+    description: '',
+    qualityGrade: 'Standard',
+    moistureLevel: 'Unknown',
+    collectionMethod: 'Manual',
+    isOrganic: false
   });
+  const [previewImages, setPreviewImages] = useState([]);
+  const [isDragging, setIsDragging] = useState(false);
+  const fileInputRef = React.useRef(null);
 
   useEffect(() => {
     fetchListings();
@@ -32,20 +39,90 @@ const MyListings = () => {
     }
   };
 
+  // Image handling functions
+  const handleImageUpload = (files) => {
+    const newImages = [];
+    Array.from(files).forEach(file => {
+      if (file.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          newImages.push({
+            url: e.target.result,
+            file: file,
+            name: file.name
+          });
+          if (newImages.length === files.length) {
+            setPreviewImages(prev => [...prev, ...newImages].slice(0, 5));
+          }
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+  };
+
+  const handleDragOver = (e) => {
+    e.preventDefault();
+    setIsDragging(true);
+  };
+
+  const handleDragLeave = (e) => {
+    e.preventDefault();
+    setIsDragging(false);
+  };
+
+  const handleDrop = (e) => {
+    e.preventDefault();
+    setIsDragging(false);
+    handleImageUpload(e.dataTransfer.files);
+  };
+
+  const removeImage = (index) => {
+    setPreviewImages(prev => prev.filter((_, i) => i !== index));
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+    
+    // Validate images
+    if (previewImages.length === 0) {
+      toast.error('Please upload at least one image');
+      return;
+    }
+    
     try {
-      const response = await axios.post('/marketplace/create', formData);
+      const formDataToSend = new FormData();
+      
+      // Add form fields
+      Object.keys(formData).forEach(key => {
+        formDataToSend.append(key, formData[key]);
+      });
+      
+      // Add images
+      previewImages.forEach((image, index) => {
+        formDataToSend.append('images', image.file);
+      });
+      
+      const response = await axios.post('/marketplace/create', formDataToSend, {
+        headers: {
+          'Content-Type': 'multipart/form-data'
+        }
+      });
+      
       if (response.data.success) {
         toast.success('Listing created successfully!');
         setShowForm(false);
+        setPreviewImages([]);
         fetchListings();
         // Reset form
         setFormData({
           cropType: 'Paddy Straw',
           quantity: '',
           pricePerTon: '',
-          description: ''
+          description: '',
+          qualityGrade: 'Standard',
+          moistureLevel: 'Unknown',
+          collectionMethod: 'Manual',
+          isOrganic: false
         });
       }
     } catch (error) {
@@ -138,6 +215,102 @@ const MyListings = () => {
                   onChange={(e) => setFormData({...formData, description: e.target.value})}
                   rows="3"
                 />
+              </div>
+
+              {/* Image Upload Section */}
+              <div className="form-group full-width">
+                <label>Product Images</label>
+                <div 
+                  className={`drag-drop-area ${isDragging ? 'dragging' : ''}`}
+                  onDragOver={handleDragOver}
+                  onDragLeave={handleDragLeave}
+                  onDrop={handleDrop}
+                  onClick={() => fileInputRef.current?.click()}
+                >
+                  <FaUpload className="upload-icon" />
+                  <p>Drag & drop images here or click to browse</p>
+                  <span className="upload-hint">Upload up to 5 images (max 5MB each)</span>
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    multiple
+                    accept="image/*"
+                    style={{ display: 'none' }}
+                    onChange={(e) => handleImageUpload(e.target.files)}
+                  />
+                </div>
+              </div>
+
+              {/* Image Preview */}
+              {previewImages.length > 0 && (
+                <div className="form-group full-width">
+                  <label>Image Preview</label>
+                  <div className="image-preview-container">
+                    {previewImages.map((image, index) => (
+                      <div key={index} className="image-preview">
+                        <img src={image.url} alt={image.name} />
+                        <button 
+                          type="button"
+                          className="remove-image"
+                          onClick={() => removeImage(index)}
+                        >
+                          <FaTrash />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Enhanced Fields */}
+              <div className="form-group">
+                <label>Quality Grade</label>
+                <select
+                  value={formData.qualityGrade}
+                  onChange={(e) => setFormData({...formData, qualityGrade: e.target.value})}
+                >
+                  <option value="Premium">Premium</option>
+                  <option value="Standard">Standard</option>
+                  <option value="Basic">Basic</option>
+                </select>
+              </div>
+
+              <div className="form-group">
+                <label>Moisture Level</label>
+                <select
+                  value={formData.moistureLevel}
+                  onChange={(e) => setFormData({...formData, moistureLevel: e.target.value})}
+                >
+                  <option value="Low (<10%)">Low (&lt;10%)</option>
+                  <option value="Medium (10-15%)">Medium (10-15%)</option>
+                  <option value="High (>15%)">High (&gt;15%)</option>
+                  <option value="Unknown">Unknown</option>
+                </select>
+              </div>
+
+              <div className="form-group">
+                <label>Collection Method</label>
+                <select
+                  value={formData.collectionMethod}
+                  onChange={(e) => setFormData({...formData, collectionMethod: e.target.value})}
+                >
+                  <option value="Manual">Manual</option>
+                  <option value="Mechanical">Mechanical</option>
+                  <option value="Baled">Baled</option>
+                  <option value="Chopped">Chopped</option>
+                </select>
+              </div>
+
+              <div className="form-group">
+                <label className="checkbox-label">
+                  <input
+                    type="checkbox"
+                    checked={formData.isOrganic}
+                    onChange={(e) => setFormData({...formData, isOrganic: e.target.checked})}
+                  />
+                  <span className="checkmark"></span>
+                  Organic Product
+                </label>
               </div>
             </div>
 

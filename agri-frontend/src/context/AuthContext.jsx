@@ -45,7 +45,7 @@ export const AuthProvider = ({ children }) => {
         // Update state
         setUser(userData);
         
-        return { success: true };
+        return { success: true,user: userData };
       }
     } catch (error) {
       return {
@@ -68,12 +68,17 @@ export const AuthProvider = ({ children }) => {
         
         setUser(userData);
         
-        return { success: true };
+        return { success: true, user: userData };
       }
+      
+      return {
+        success: false,
+        message: response.data.message || 'Registration failed',
+      };
     } catch (error) {
       return {
         success: false,
-        message: error.response?.data?.message || 'Registration failed',
+        message: error.response?.data?.message || error.response?.data?.error || 'Registration failed',
       };
     }
   };

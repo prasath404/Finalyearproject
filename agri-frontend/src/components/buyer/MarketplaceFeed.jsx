@@ -3,18 +3,32 @@ import { toast } from 'react-toastify';
 import axios from '../../api/axios';
 import Navbar from '../common/Navbar';
 import { useLanguage } from '../../context/LanguageContext';
+import { useAuth } from '../../context/AuthContext';
+import { useNavigate } from 'react-router-dom';
 import { 
   FaMapMarkerAlt, 
   FaPhone, 
   FaLeaf,
   FaRupeeSign,
   FaEye,
-  FaFilter
+  FaFilter,
+  FaShoppingCart,
+  FaHeart,
+  FaShare,
+  FaStar,
+  FaTruck,
+  FaCalendar,
+  FaCheckCircle,
+  FaImage,
+  FaSearch,
+  FaPlus
 } from 'react-icons/fa';
 import '../../styles/buyer/MarketplaceFeed.css';
 
 const MarketplaceFeed = () => {
   const { language } = useLanguage();
+  const { user } = useAuth();
+  const navigate = useNavigate();
   const [listings, setListings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [filters, setFilters] = useState({
@@ -54,6 +68,43 @@ const MarketplaceFeed = () => {
     return matchesCrop && matchesDistrict && matchesStatus;
   });
 
+  // Handle purchase
+  const handlePurchase = async (listingId) => {
+    try {
+      const response = await axios.post(`/marketplace/purchase/${listingId}`);
+      if (response.data.success) {
+        toast.success('Purchase request sent successfully!');
+        fetchListings(); // Refresh listings
+      } else {
+        toast.error('Failed to process purchase');
+      }
+    } catch (error) {
+      console.error('Purchase error:', error);
+      toast.error('Error processing purchase');
+    }
+  };
+
+  // Handle like/save
+  const handleLike = (listingId) => {
+    // Implement like functionality
+    toast.info('Added to favorites!');
+  };
+
+  // Handle share
+  const handleShare = (listing) => {
+    if (navigator.share) {
+      navigator.share({
+        title: `${listing.cropType} - ${listing.quantity} tons`,
+        text: `Check out this ${listing.cropType} listing: ${listing.quantity} tons for ₹${listing.pricePerTon}/ton`,
+        url: window.location.href
+      });
+    } else {
+      // Fallback - copy to clipboard
+      navigator.clipboard.writeText(window.location.href);
+      toast.success('Link copied to clipboard!');
+    }
+  };
+
   if (loading) {
     return (
       <div className="marketplace-page">
@@ -83,6 +134,18 @@ const MarketplaceFeed = () => {
               : 'Buy agricultural waste directly from farmers'}
           </p>
         </div>
+
+        {/* Create Listing Button for Farmers */}
+        {user?.role === 'farmer' && (
+          <div className="create-listing-section">
+            <button 
+              className="create-listing-btn"
+              onClick={() => navigate('/farmer/listings')}
+            >
+              <FaPlus /> Create Listing
+            </button>
+          </div>
+        )}
 
         {/* Filters */}
         <div className="filters-section">

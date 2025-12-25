@@ -21,6 +21,7 @@ import NotFound from './pages/NotFound';
 import FarmerDashboard from './components/farmer/Dashboard';
 import MSPTool from './components/farmer/MSPTool';
 import MyListings from './components/farmer/MyListings';
+import AllListings from './components/farmer/AllListings';
 import TractorPooling from './components/farmer/TractorPooling';
 import Community from './components/farmer/Community';
 
@@ -94,6 +95,22 @@ function App() {
                 element={
                   <ProtectedRoute role="farmer">
                     <Community />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/farmer/marketplace"
+                element={
+                  <ProtectedRoute role="farmer">
+                    <MarketplaceFeed />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/farmer/all-listings"
+                element={
+                  <ProtectedRoute role="farmer">
+                    <AllListings />
                   </ProtectedRoute>
                 }
               />
